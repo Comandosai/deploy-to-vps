@@ -1,0 +1,39 @@
+# GitHub Actions workflow для авто-деплоя на push в main
+# Положить в репо: .github/workflows/deploy.yml
+#
+# Требует GitHub Secrets (Repository → Settings → Secrets and variables → Actions):
+#   SSH_PRIVATE_KEY  — приватный Ed25519 ключ для деплоя (полный блок BEGIN/END)
+#   SSH_HOST         — IP сервера (например 203.0.113.45)
+#   SSH_USER         — пользователь (обычно root)
+#
+# На сервере должен быть настроен restricted forced-command в authorized_keys:
+#   command="/opt/<project>/deploy.sh",no-port-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA...
+
+name: Deploy to production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Trigger remote deploy via restricted SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -o StrictHostKeyChecking=yes -i ~/.ssh/id_ed25519 "$SSH_USER@$SSH_HOST"

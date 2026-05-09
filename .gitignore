@@ -1,0 +1,37 @@
+# Секреты пользователя — НИКОГДА не коммитить
+.claude/
+.planning/
+*.pem
+*.key
+id_ed25519
+id_rsa
+.env
+.env.local
+.env.production
+credentials.md
+
+# macOS
+.DS_Store
+._*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build artifacts (если кто-то локально потестит скрипты)
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc

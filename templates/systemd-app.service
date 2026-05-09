@@ -1,0 +1,40 @@
+# systemd unit для Python/Go/любых приложений (не PM2)
+# Положить в /etc/systemd/system/{{APP_NAME}}.service
+# Затем: systemctl daemon-reload && systemctl enable --now {{APP_NAME}}.service
+#
+# Замени плейсхолдеры:
+#   {{APP_NAME}}    — myapp
+#   {{APP_PATH}}    — /var/www/myapp
+#   {{EXEC_START}}  — для FastAPI:  /var/www/myapp/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2
+#                     для Django:   /var/www/myapp/.venv/bin/gunicorn myproject.wsgi:application --bind 127.0.0.1:8000 --workers 3
+#                     для Flask:    /var/www/myapp/.venv/bin/gunicorn app:app --bind 127.0.0.1:8000 --workers 3
+#                     для Go:       /var/www/myapp/server  (скомпилированный бинарь)
+
+[Unit]
+Description={{APP_NAME}} application
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory={{APP_PATH}}
+EnvironmentFile={{APP_PATH}}/.env
+ExecStart={{EXEC_START}}
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/{{APP_NAME}}/out.log
+StandardError=append:/var/log/{{APP_NAME}}/err.log
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths={{APP_PATH}} /var/log/{{APP_NAME}} /tmp
+
+# Memory limit (uncomment to enable)
+# MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target
