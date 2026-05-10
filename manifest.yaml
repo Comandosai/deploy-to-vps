@@ -1,0 +1,187 @@
+# Comandos Skill Manifest — machine-readable metadata for marketplace integration
+# Schema: comandos-skill-manifest/v1
+# Маркетплейс-агент читает этот файл с raw.githubusercontent.com чтобы вставить навык в каталог.
+
+schema: comandos-skill-manifest/v1
+slug: deploy-to-vps
+name: Deploy to VPS
+version: 0.1.0
+status: published   # draft | published | deprecated
+seal: 📦
+language: ru
+
+# ───── Маркетинговая карточка (превью в каталоге) ─────
+card:
+  icon: 🚀
+  icon_secondary: 🇷🇺
+  tagline: Развернуть сайт на свой сервер за один разговор
+  description: >
+    AI-агент проводит за руку: от выбора VPS до работающего сайта на HTTPS.
+    Поддерживает Astro, Next.js, Nuxt, Python, Docker, статический HTML.
+    Не нужно знать что такое SSH или nginx — агент сам всё ставит, настраивает, тестит.
+    Russia-friendly: Beget, Timeweb, REG.ru, Selectel. Без Vercel/Cloudflare.
+  bullets:
+    - Любой стек (Node / Python / Docker / static)
+    - HTTPS + auto-deploy + мониторинг + бэкапы
+    - Russia-friendly провайдеры
+  category: DevOps · Хостинг
+  tags: [vps, deploy, nginx, https, ssl, docker, russia-friendly, beget, timeweb]
+  price: free
+  time:
+    min_minutes: 30
+    max_minutes: 90
+    typical: "30-90 минут (зависит от того есть ли VPS и домен)"
+
+# ───── Поддерживаемые AI-платформы ─────
+platforms:
+  - id: claude-code
+    name: Claude Code
+    supported: true
+  - id: openai-codex
+    name: OpenAI Codex
+    supported: true
+  - id: google-antigravity
+    name: Google Antigravity
+    supported: true
+
+# ───── Способы установки (что показывать в кнопке "Установить") ─────
+install:
+  - type: claude-code-skill
+    label: Установить как Claude Code skill
+    description: Глобальный навык, доступен в любом проекте
+    method: git-clone-then-copy
+    url: https://github.com/Comandosai/deploy-to-vps.git
+    target: ~/.claude/skills/deploy-to-vps
+    folder_name: deploy-to-vps   # ВАЖНО: совпадает с name: в SKILL.md frontmatter
+    commands:
+      - git clone https://github.com/Comandosai/deploy-to-vps.git
+      - mkdir -p ~/.claude/skills
+      - cp -r deploy-to-vps ~/.claude/skills/
+
+  - type: project-folder
+    label: Открыть Kit как проект
+    description: Открыть папку в любой AI-среде (Claude Code / Codex / Antigravity)
+    method: git-clone
+    url: https://github.com/Comandosai/deploy-to-vps.git
+    commands:
+      - git clone https://github.com/Comandosai/deploy-to-vps.git
+      - cd deploy-to-vps
+      - claude   # или открыть в Antigravity / Codex
+
+# ───── Зависимости (prerequisites) ─────
+requirements:
+  - id: nodejs
+    name: Node.js
+    version: ">=18"
+    install_url: https://nodejs.org
+    required_for: [claude-code]
+  - id: claude-code
+    name: Claude Code CLI
+    install_command: npm install -g @anthropic-ai/claude-code
+    required_for: [claude-code]
+  - id: gh-cli
+    name: GitHub CLI (опционально, для авто-создания репо)
+    install_command: brew install gh
+    optional: true
+
+# ───── Триггерные фразы (когда навык активируется) ─────
+triggers:
+  ru:
+    - разверни мой проект на сервер
+    - залей сайт на VPS
+    - опубликуй сайт
+    - переехать с Vercel
+    - переехать с Tilda
+    - купить VPS
+    - настрой сервер
+    - нужен хостинг
+  en:
+    - deploy to server
+    - deploy to vps
+    - publish my site
+    - move from vercel
+
+# ───── Что навык умеет (для фильтрации в каталоге) ─────
+capabilities:
+  - vps-provisioning
+  - ssh-key-setup
+  - server-hardening
+  - nginx-config
+  - https-letsencrypt
+  - github-actions-deploy
+  - monitoring
+  - backups
+  - multi-stack-support
+
+stacks_supported:
+  - astro
+  - nextjs
+  - nuxt
+  - sveltekit
+  - vite
+  - remix
+  - express
+  - fastify
+  - fastapi
+  - flask
+  - django
+  - docker
+  - static-html
+
+providers_supported:
+  - beget
+  - timeweb-cloud
+  - reg-ru
+  - selectel
+  - yandex-cloud
+
+# ───── Целевые пользователи (для targeting в каталоге) ─────
+target_audience:
+  - marketers
+  - indie-hackers
+  - small-business
+  - students
+  - startups
+  - agencies
+
+# ───── Уникальное позиционирование ─────
+positioning:
+  region: russia-friendly
+  excludes: [vercel, cloudflare, netlify, aws]
+  payment_methods: [russian-cards, sbp]
+
+# ───── Безопасность ─────
+security:
+  secrets_storage: <project>/.claude/credentials.md
+  git_excludes: [.claude/, .planning/, .env, *.pem, *.key]
+  ssh_hardening: true
+  forced_command_for_ci: true
+
+# ───── Аудит-печать ─────
+audit:
+  structure: passed
+  user_journey: passed
+  audited_at: 2026-05-09
+  auditor_notes: github.com/Comandosai/deploy-to-vps/blob/main/DEVLOG.md
+  seal_applied: true
+
+# ───── Ссылки ─────
+links:
+  github: https://github.com/Comandosai/deploy-to-vps
+  marketplace_md: https://github.com/Comandosai/deploy-to-vps/blob/main/MARKETPLACE.md
+  readme: https://github.com/Comandosai/deploy-to-vps/blob/main/README.md
+  human_instructions: https://github.com/Comandosai/deploy-to-vps/blob/main/ИНСТРУКЦИЯ.md
+  community: https://comandos.ai
+  telegram: https://t.me/ai_comandos
+
+# ───── Авторство ─────
+author:
+  name: Comandos AI
+  github: https://github.com/Comandosai
+  url: https://comandos.ai
+
+license: free-with-attribution
+
+# ───── Версионирование ─────
+changelog: https://github.com/Comandosai/deploy-to-vps/blob/main/CHANGELOG.md
+released_at: 2026-05-09
