@@ -1,5 +1,9 @@
 # deploy-to-vps
 
+> 📦 **УПАКОВАНО · ПРОВЕРЕНО · ОПУБЛИКОВАНО**
+> ✅ Claude Code  ✅ OpenAI Codex  ✅ Google Antigravity
+> 🔗 https://github.com/Comandosai/deploy-to-vps
+
 Навык для развёртывания любого веб-проекта на VPS с production-стеком (nginx + HTTPS + auto-deploy + мониторинг + бэкапы). Russia-friendly: рекомендует Beget / Timeweb / REG.ru / Selectel.
 
 ## Правила

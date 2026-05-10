@@ -1,6 +1,10 @@
 # deploy-to-vps
 
-Навык для Claude Code, который **разворачивает любой веб-проект на VPS-сервер за один разговор**. Никаких знаний DevOps не нужно — Claude ведёт за руку.
+> 📦 **УПАКОВАНО · ПРОВЕРЕНО · ОПУБЛИКОВАНО**
+> ✅ Claude Code  ✅ OpenAI Codex  ✅ Google Antigravity
+> 🔗 https://github.com/Comandosai/deploy-to-vps
+
+Навык, который **разворачивает любой веб-проект на VPS-сервер за один разговор**. Никаких знаний DevOps не нужно — AI-агент ведёт за руку. Работает в Claude Code, OpenAI Codex и Google Antigravity.
 
 ## Что умеет
 
